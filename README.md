@@ -1,18 +1,131 @@
-Little Lemon - Back-End Developer Capstone
+# Little Lemon — Back-End Developer Capstone
 
-Create a local MySQL database: CREATE DATABASE littlelemon CHARACTER SET utf8mb4;
-Set MYSQL_USER and MYSQL_PASSWORD to your local MySQL credentials (environment variables). Optional: MYSQL_DATABASE, MYSQL_HOST, MYSQL_PORT.
-Run pipenv install, pipenv run python manage.py migrate, pipenv run python manage.py runserver.
-Run tests: pipenv run python manage.py test (MySQL user needs permission to create a test database).
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![Django](https://img.shields.io/badge/Django-092E20?logo=django&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?logo=mysql&logoColor=white)
+![REST API](https://img.shields.io/badge/REST-API-blue)
 
-Insomnia API paths (base URL http://127.0.0.1:8000):
-GET / - HTML home page
-POST /auth/users/ - JSON: {"username":"reviewer","password":"ExamplePass123!"}
-POST /auth/token/login/ - same JSON; copy auth_token from response.
-For protected requests use Authorization: Token YOUR_TOKEN and Content-Type: application/json.
-GET, POST /restaurant/menu/ - POST JSON: {"title":"Salad","price":"10.00","inventory":5}
-GET, PUT, DELETE /restaurant/menu/1/ - replace 1 with returned ID.
-GET, POST /restaurant/booking/tables/ - POST JSON: {"name":"Jane","no_of_guests":2,"booking_date":"2027-01-01T19:00:00Z"}
-GET, PUT, DELETE /restaurant/booking/tables/1/ - replace 1 with returned ID; PUT accepts the same fields as POST.
-POST /auth/token/logout/ - authenticated request.
-Local development only; do not deploy with DEBUG enabled.
+## About the Project
+
+This project was developed as part of the Meta Back-End Developer Professional Certificate on Coursera.
+
+It implements a RESTful API for the Little Lemon restaurant, providing menu management, table reservations, user registration, and token-based authentication.
+
+## Features
+
+- Django-powered HTML homepage
+- MySQL database integration
+- Menu management API
+- Table booking API
+- User registration and authentication
+- CRUD operations
+- Automated unit tests
+- Insomnia REST client compatibility
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Programming language |
+| Django | Back-end framework |
+| Django REST Framework | REST API development |
+| MySQL | Relational database |
+| Djoser | User authentication |
+| Pipenv | Dependency management |
+| Insomnia | API testing |
+
+## Getting Started
+
+### 1. Install dependencies
+
+```bash
+pipenv install
+pipenv shell
+```
+
+### 2. Configure the database
+
+Create a local MySQL database:
+
+```sql
+CREATE DATABASE littlelemon CHARACTER SET utf8mb4;
+```
+
+Configure the following environment variables with your local MySQL credentials:
+
+- `MYSQL_USER`
+- `MYSQL_PASSWORD`
+- `MYSQL_DATABASE` (optional)
+- `MYSQL_HOST` (optional)
+- `MYSQL_PORT` (optional)
+
+### 3. Apply migrations
+
+```bash
+python manage.py makemigrations
+python manage.py migrate
+```
+
+### 4. Start the application
+
+```bash
+python manage.py runserver
+```
+
+The application will be available at:
+
+http://127.0.0.1:8000/
+
+## API Documentation
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Restaurant homepage |
+| GET | `/restaurant/menu/` | List menu items |
+| POST | `/restaurant/menu/` | Create a menu item |
+| GET | `/restaurant/menu/1/` | Retrieve a menu item |
+| PUT | `/restaurant/menu/1/` | Update a menu item |
+| DELETE | `/restaurant/menu/1/` | Delete a menu item |
+| GET | `/restaurant/booking/tables/` | List reservations |
+| POST | `/restaurant/booking/tables/` | Create a reservation |
+| GET | `/restaurant/booking/tables/1/` | Retrieve a reservation |
+| PUT | `/restaurant/booking/tables/1/` | Update a reservation |
+| DELETE | `/restaurant/booking/tables/1/` | Delete a reservation |
+| POST | `/auth/users/` | Register a user |
+| POST | `/auth/token/login/` | Obtain an authentication token |
+| POST | `/auth/token/logout/` | Log out |
+
+## Authentication
+
+Register a user through `/auth/users/` and obtain an authentication token through `/auth/token/login/`.
+
+Include the following headers when accessing protected endpoints:
+
+```text
+Authorization: Token YOUR_TOKEN
+Content-Type: application/json
+```
+
+## Running Tests
+
+```bash
+python manage.py test
+```
+
+The MySQL user must have permission to create a test database.
+
+## Peer Review
+
+Detailed API testing instructions and sample request bodies are available in [Readme.txt](./Readme.txt).
+
+This project is intended for local development and educational purposes.
+
+## Author
+
+**Marcos Henrique Silva Quirino**
+
+[GitHub](https://github.com/marcoshsq) | [LinkedIn](https://www.linkedin.com/in/marcoshsq/)
+
+---
+
+Developed as part of the Meta Back-End Developer Professional Certificate — Coursera.
